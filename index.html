@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malak - 1 Yosh</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora&family=Montserrat&display=swap');
+        
+        body { 
+            margin: 0; 
+            padding: 20px;
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; /* Kartani ekranning qoq markaziga joylashtiradi */
+            font-family: 'Montserrat', sans-serif; 
+            min-height: 100vh;
+            background-color: #000;
+        }
+
+        #bg-video {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            z-index: -1; 
+            object-fit: contain; 
+            background-color: #fdf0f5;
+        }
+
+        body::before {
+            content: ""; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3); /* Videoni ustiga yengil qorong'ulik */
+            z-index: -1;
+        }
+
+        .container { 
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .page { 
+            width: 100%; 
+            background: rgba(255, 255, 255, 0.2); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px; 
+            padding: 30px; 
+            box-sizing: border-box; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .speaker-btn { font-size: 24px; cursor: pointer; color: white; }
+        .baby-logo { font-size: 35px; }
+        
+        h1 { font-family: 'Dancing Script', cursive; color: #fff; font-size: 28px; margin: 5px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        .text { font-family: 'Lora', serif; font-size: 16px; color: #fff; line-height: 1.6; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        
+        #form-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); box-sizing: border-box; font-family: inherit; background: rgba(255,255,255,0.2); color: white; font-weight: bold; }
+        button { background: #d63384; border: none; cursor: pointer; }
+        
+        .timer-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 10px; }
+        .box { background: rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 10px; text-align: center; color: white; }
+        .box span { font-size: 20px; font-weight: bold; }
+        .box small { display: block; font-size: 10px; text-transform: uppercase; }
+        
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; width: 100%; margin-top: 10px; color: white; }
+        .active-day { background: #d63384; border-radius: 50%; }
+        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 10px; }
+        .gallery img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body>
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="fon1.mp4" type="video/mp4">
+</video>
+<audio id="myAudio" loop>
+    <source src="musiqa1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="page">
+        <div class="page-header"><div class="speaker-btn" onclick="toggleMusic()">🔊</div><div class="baby-logo">🐣</div></div>
+        <h1>Malak</h1>
+        <div class="text">Bir yil avval dunyoga kelib, hayotimizni nurga, qalbimizni esa cheksiz quvonchga to‘ldirding. Sen bizning eng go‘zal va shirin mo‘jizamizsan!</div>
+    </div>
+
+    <div class="page">
+        <div class="page-header"><div class="speaker-btn" onclick="toggleMusic()">🔊</div><div class="baby-logo">🎀</div></div>
+        <h1>Yanvar 2027</h1>
+        <div class="calendar-grid">
+            <div>Du</div><div>Se</div><div>Ch</div><div>Pa</div><div>Ju</div><div>Sh</div><div>Ya</div>
+            <script>for(let i=1; i<=12; i++) document.write(`<div>${i}</div>`);</script>
+            <div class="active-day">13</div>
+            <script>for(let i=14; i<=31; i++) document.write(`<div>${i}</div>`);</script>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="page-header"><div class="speaker-btn" onclick="toggleMusic()">🔊</div><div class="baby-logo">🎠</div></div>
+        <h1>Xotiralar</h1>
+        <div class="gallery">
+            <img src="rasm1.jpg" alt="1"><img src="rasm2.jpg" alt="2">
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="page-header"><div class="speaker-btn" onclick="toggleMusic()">🔊</div><div class="baby-logo">👶</div></div>
+        <h1>Manzil</h1>
+        <p class="text">Muzrabot tuman, "Bodomzor" mahallasi Ko'chkak ko'chasi 102-uy</p>
+        <a href="https://maps.app.goo.gl/RHVWobQEHRYzmKox7" style="color: #fff; font-weight: bold;">Xaritada ko'rish</a>
+    </div>
+
+    <div class="page">
+        <div class="page-header"><div class="speaker-btn" onclick="toggleMusic()">🔊</div><div class="baby-logo">🧸</div></div>
+        <h1>Bayramgacha:</h1>
+        <div class="timer-container">
+            <div class="box"><span id="days">00</span><small>Kun</small></div>
+            <div class="box"><span id="hours">00</span><small>Soat</small></div>
+            <div class="box"><span id="mins">00</span><small>Daqiqa</small></div>
+            <div class="box"><span id="secs">00</span><small>Soniya</small></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="page-header"><div class="speaker-btn" onclick="toggleMusic()">🔊</div><div class="baby-logo">🍼</div></div>
+        <div id="form-content">
+            <h1>Tashrifingiz</h1>
+            <p class="text" style="font-size: 13px;">10-yanvargacha javobingizni yo‘llang.</p>
+            <input type="text" id="userName" placeholder="Ism va Familiya">
+            <select id="userResponse">
+                <option>Albatta kelaman!</option>
+                <option>Afsuski, kelolmayman</option>
+            </select>
+            <button onclick="submitForm()">Yuborish</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function submitForm() {
+        const name = document.getElementById('userName').value;
+        if (name === "") { alert("Iltimos ismingizni kiriting!"); return; }
+        
+        document.getElementById('form-content').innerHTML = `
+            <h1 style="margin-top:20px;">Rahmat!</h1>
+            <p class="text">Javobingiz qabul qilindi. Kelishingizni kutamiz!</p>
+            <a href="https://t.me/manu_1998terdu" style="width:100%; text-decoration:none;">
+                <button style="background: #0088cc;">✈️ Telegramda yozish</button>
+            </a>
+        `;
+    }
+
+    function toggleMusic() {
+        const audio = document.getElementById("myAudio");
+        audio.paused ? audio.play() : audio.pause();
+    }
+
+    setInterval(() => {
+        const dest = new Date("Jan 13, 2027 00:00:00").getTime();
+        const now = new Date().getTime();
+        const diff = dest - now;
+        if (diff > 0) {
+            document.getElementById('days').innerText = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('mins').innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('secs').innerText = Math.floor((diff % (1000*60)) / 1000);
+        }
+    }, 1000);
+</script>
+</body>
+</html>
